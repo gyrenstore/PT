@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALDO - Personal Trainer Promo</title>
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f0f12;
+      color: #f1f1f5;
+      line-height: 1.6;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      background: #16161a;
+      padding: 20px 0;
+      border-bottom: 2px solid #e50914;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: #e50914;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(22,22,26,1) 0%, rgba(15,15,18,1) 100%);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #a0a0ab;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* PROMO CARD */
+    .promo-card {
+      background: #1a1a24;
+      border: 1px solid #2a2a38;
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 550px;
+      margin: 0 auto 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-badge {
+      position: absolute;
+      top: 15px;
+      right: -35px;
+      background: #e50914;
+      color: #fff;
+      padding: 6px 40px;
+      transform: rotate(45deg);
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .price-wrapper {
+      margin: 20px 0;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #727280;
+      font-size: 1.3rem;
+      margin-right: 10px;
+    }
+
+    .discount-price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #22c55e;
+    }
+
+    .start-date {
+      display: inline-block;
+      background: rgba(229, 9, 20, 0.15);
+      color: #ff4d4d;
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* COUNTDOWN */
+    .countdown-title {
+      font-size: 0.85rem;
+      color: #a0a0ab;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .time-box {
+      background: #0f0f12;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 65px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .time-box .label {
+      font-size: 0.7rem;
+      color: #727280;
+      text-transform: uppercase;
+    }
+
+    /* FORM */
+    .cta-button {
+      width: 100%;
+      background: #e50914;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .cta-button:hover {
+      background: #ff1f2a;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-section {
+      padding: 60px 0;
+      border-top: 1px solid #2a2a38;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: #e50914;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: #16161a;
+      border: 1px solid #2a2a38;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      color: #c4c4d4;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #2a2a38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #e50914;
+    }
+
+    .user-details h4 {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .user-details span {
+      font-size: 0.8rem;
+      color: #727280;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #727280;
+      font-size: 0.85rem;
+      border-top: 1px solid #1a1a24;
+    }
+  </style>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALDO - Special PT Promo</title>
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0c10;
+      color: #e0e6ed;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      background: #14161d;
+      padding: 20px 0;
+      border-bottom: 2px solid #e50914;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: #e50914;
+    }
+
+    .promo-tag {
+      background: rgba(229, 9, 20, 0.15);
+      color: #ff4d4d;
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 50px 0 30px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1a1c24 0%, #0b0c10 70%);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    /* COUNTDOWN BANNER */
+    .countdown-banner {
+      background: #14161d;
+      border: 1px solid #262933;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 600px;
+      margin: 0 auto 45px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .start-date-badge {
+      display: inline-block;
+      color: #f59e0b;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-title {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .time-box {
+      background: #0b0c10;
+      border: 1px solid #262933;
+      padding: 12px;
+      border-radius: 10px;
+      min-width: 75px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .time-box .label {
+      font-size: 0.7rem;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* PACKAGES GRID */
+    .pricing-section {
+      padding: 20px 0 60px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .pkg-card {
+      background: #14161d;
+      border: 1px solid #262933;
+      border-radius: 16px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-5px);
+      border-color: #e50914;
+      box-shadow: 0 12px 30px rgba(229, 9, 20, 0.15);
+    }
+
+    .pkg-card.featured {
+      border: 2px solid #e50914;
+      background: #181a24;
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: #e50914;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pkg-header h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .pkg-header p {
+      color: #94a3b8;
+      font-size: 0.88rem;
+      min-height: 42px;
+    }
+
+    .price-box {
+      margin: 24px 0;
+      padding: 16px 0;
+      border-top: 1px solid #262933;
+      border-bottom: 1px solid #262933;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #64748b;
+      font-size: 1.1rem;
+      margin-right: 8px;
+    }
+
+    .new-price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #22c55e;
+    }
+
+    .price-unit {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .pkg-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .pkg-features li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pkg-features li::before {
+      content: "✓";
+      color: #e50914;
+      font-weight: bold;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      background: #e50914;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-confirm:hover {
+      background: #ff1f2a;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-section {
+      padding: 60px 0;
+      border-top: 1px solid #262933;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .section-title span {
+      color: #e50914;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      background: #14161d;
+      border: 1px solid #262933;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .review-text {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #262933;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #e50914;
+      border: 1px solid #334155;
+    }
+
+    .user-details h4 {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .user-details span {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* MODAL STYLES */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #14161d;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 30px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.4rem;
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      color: #94a3b8;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0b0c10;
+      border: 1px solid #262933;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: #e50914;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #262933;
+      color: #cbd5e1;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-wa {
+      flex: 2;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .btn-wa:hover {
+      background: #20ba5a;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid #14161d;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .new-price { font-size: 1.8rem; }
+      .modal-box { margin: 0 15px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="logo">ALDO<span>GYM</span></div>
+      <div class="promo-tag">PROMO SPESIAL MULAI TGL 31</div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <h1>PILIH PROGRAM TRAINER PROFESIONALMU</h1>
+      <p>Dapatkan pendampingan eksklusif dari instruktur berpengalaman. Slot promo terbatas mulai tanggal 31!</p>
+
+      <!-- COUNTDOWN BANNER -->
+      <div class="countdown-banner">
+        <div class="start-date-badge">📅 PROMO EXCLUSIVE MULAI TANGGAL 31</div>
+        <div class="countdown-title">Hitung Mundur Pembukaan Promo:</div>
+        <div class="timer">
+          <div class="time-box"><span id="days">00</span><div class="label">Hari</div></div>
+          <div class="time-box"><span id="hours">00</span><div class="label">Jam</div></div>
+          <div class="time-box"><span id="minutes">00</span><div class="label">Menit</div></div>
+          <div class="time-box"><span id="seconds">00</span><div class="label">Detik</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PACKAGES -->
+  <section class="pricing-section">
+    <div class="container">
+      <div class="packages-grid">
+        
+        <!-- PAKET 1: BIASA HARIAN -->
+        <div class="pkg-card">
+          <div class="pkg-header">
+            <h3>Biasa Harian</h3>
+            <p>Latihan harian terstruktur untuk kebugaran umum & pembentukan otot dasar.</p>
+          </div>
+          <div class="price-box">
+            <span class="old-price">Rp 60.000</span>
+            <span class="new-price">Rp 45.000</span>
+            <span class="price-unit">/ Sesi Saja</span>
+          </div>
+          <ul class="pkg-features">
+            <li>Evaluasi Postur & Form Dasar</li>
+            <li>Bimbingan Penggunaan Alat</li>
+            <li>Konsultasi Target Kebugaran</li>
+            <li>Durasi 60 Menit / Sesi</li>
+          </ul>
+          <button class="btn-confirm" onclick="openModal('Biasa Harian', 'Rp 45.000 (Normal Rp 60.000)')">Konfirmasi Sekarang</button>
+        </div>
+
+        <!-- PAKET 2: POWER LIFTER -->
+        <div class="pkg-card featured">
+          <div class="badge-popular">PALING POPULER</div>
+          <div class="pkg-header">
+            <h3>Power Lifter</h3>
+            <p>Fokus peningkatan kekuatan (Squat, Bench, Deadlift) & teknik angkat beban berat.</p>
+          </div>
+          <div class="price-box">
+            <span class="old-price">Rp 80.000</span>
+            <span class="new-price">Rp 60.000</span>
+            <span class="price-unit">/ Sesi Saja</span>
+          </div>
+          <ul class="pkg-features">
+            <li>Teknik Detail Squat, Bench & Deadlift</li>
+            <li>Program Peningkatan Strength (1RM)</li>
+            <li>Pencegahan Cedera & Mobility Work</li>
+            <li>Durasi 60 Menit / Sesi</li>
+          </ul>
+          <button class="btn-confirm" onclick="openModal('Power Lifter Profesional', 'Rp 60.000 (Normal Rp 80.000)')">Konfirmasi Sekarang</button>
+        </div>
+
+        <!-- PAKET 3: HYROX PROFESIONAL -->
+        <div class="pkg-card">
+          <div class="pkg-header">
+            <h3>HYROX Profesional</h3>
+            <p>Kombinasi ketahanan kardio & strength conditioning tingkat tinggi.</p>
+          </div>
+          <div class="price-box">
+            <span class="old-price">Rp 90.000</span>
+            <span class="new-price">Rp 70.000</span>
+            <span class="price-unit">/ Sesi Saja</span>
+          </div>
+          <ul class="pkg-features">
+            <li>Simulasi & Drill Kompetisi HYROX</li>
+            <li>Peningkatan VO2 Max & Ketahanan</li>
+            <li>Strategi Pacing & Recovery Target</li>
+            <li>Durasi 60 Menit Intensif / Sesi</li>
+          </ul>
+          <button class="btn-confirm" onclick="openModal('HYROX Profesional', 'Rp 70.000 (Normal Rp 90.000)')">Konfirmasi Sekarang</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="reviews-section">
+    <div class="container">
+      <h2 class="section-title">Ulasan <span>Member</span></h2>
+      <div class="reviews-grid">
+        
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Program Power Lifter-nya mantap banget! Form squat dan deadlift diperbaiki detail. Pr-ku naik pesat tanpa ada kendala cedera."</p>
+          </div>
+          <div class="user-info">
+            <div class="avatar">R</div>
+            <div class="user-details">
+              <h4>Rian Perdana</h4>
+              <span>Member Power Lifter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Sesi HYROX bener-bener menguji stamina. Coach-nya profesional banget ngatur pacing dan motivasi pas udah mau habis napas. Worth it!"</p>
+          </div>
+          <div class="user-info">
+            <div class="avatar">A</div>
+            <div class="user-details">
+              <h4>Andi Setiawan</h4>
+              <span>Member HYROX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Ambil paket harian promo 45rb ramah di kantong tapi dapet fasilitas dan ilmu setara kelas privat profesional. Tempat bersih dan alat lengkap!"</p>
+          </div>
+          <div class="user-info">
+            <div class="avatar">D</div>
+            <div class="user-details">
+              <h4>Deni Kurniawan</h4>
+              <span>Member Harian</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL SELEKSI HARI & WHATSAPP -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Konfirmasi Pendaftaran</h3>
+        <p id="modalPkgName">Paket Dipilih: -</p>
+      </div>
+
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="userName" placeholder="Masukkan nama Anda" required>
+      </div>
+
+      <div class="form-group">
+        <label>Pilihan Hari Latihan (Mulai Tgl 31)</label>
+        <select id="userDay">
+          <option value="">-- Pilih Hari Latihan --</option>
+          <option value="Senin">Senin</option>
+          <option value="Selasa">Selasa</option>
+          <option value="Rabu">Rabu</option>
+          <option value="Kamis">Kamis</option>
+          <option value="Jumat">Jumat</option>
+          <option value="Sabtu">Sabtu</option>
+          <option value="Minggu">Minggu</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Pilihan Jam / Sesi</label>
+        <select id="userTime">
+          <option value="">-- Pilih Jam Latihan --</option>
+          <option value="Pagi (08:00 - 09:00)">Pagi (08:00 - 09:00 WIB)</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn-wa" onclick="sendToWhatsApp()">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></path></svg>
+          Kirim via WA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ALDO Fitness Center. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let selectedPackage = "";
+    let selectedPrice = "";
+
+    // START COUNTDOWN TIMER TO DAY 31
+    function startCountdown() {
+      const now = new Date();
+      let targetDate = new Date(now.getFullYear(), now.getMonth(), 31, 0, 0, 0);
+
+      if (now > targetDate) {
+        targetDate = new Date(now.getFullYear(), now.getMonth() + 1, 31, 0, 0, 0);
+      }
+
+      function updateTimer() {
+        const currentTime = new Date();
+        const difference = targetDate - currentTime;
+
+        if (difference <= 0) {
+          document.getElementById('days').innerText = "00";
+          document.getElementById('hours').innerText = "00";
+          document.getElementById('minutes').innerText = "00";
+          document.getElementById('seconds').innerText = "00";
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    // OPEN & CLOSE MODAL
+    function openModal(pkgName, pkgPrice) {
+      selectedPackage = pkgName;
+      selectedPrice = pkgPrice;
+      document.getElementById('modalPkgName').innerText = `Paket: ${pkgName} - ${pkgPrice}`;
+      document.getElementById('bookingModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('active');
+    }
+
+    // SEND FORM DATA TO WHATSAPP WITH PROFESSIONAL TEXT
+    function sendToWhatsApp() {
+      const name = document.getElementById('userName').value.trim();
+      const day = document.getElementById('userDay').value;
+      const time = document.getElementById('userTime').value;
+
+      if (!name) {
+        alert("Silakan masukkan nama lengkap Anda.");
+        return;
+      }
+      if (!day) {
+        alert("Silakan pilih hari latihan.");
+        return;
+      }
+      if (!time) {
+        alert("Silakan pilih jam / sesi latihan.");
+        return;
+      }
+
+      const phoneNumber = "6289615170747";
+      
+      const message = `Halo.
+
+Saya ingin mengonfirmasi pendaftaran Promo Spesial Personal Trainer (Mulai Tanggal 31). Berikut rincian data pendaftaran saya:
+
+• *Nama*: ${name}
+• *Paket PT*: ${selectedPackage}
+• *Harga Promo*: ${selectedPrice}
+• *Pilihan Hari*: ${day}
+• *Sesi / Jam*: ${time}
+
+Mohon informasi selanjutnya terkait ketersediaan slot dan petunjuk pembayaran. Terima kasih!`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const waUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+      window.open(waUrl, '_blank');
+      closeModal();
+    }
+
+    window.onload = startCountdown;
+  </script>
+</body>
+</html>
